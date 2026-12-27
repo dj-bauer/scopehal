@@ -1572,6 +1572,7 @@ vector<unsigned int> RigolOscilloscope::GetChannelBandwidthLimiters(size_t i)
 		
 		case Series::DHO800:
 		case Series::DHO900:
+			return {20, 0};
 		case Series::DHO1000:
 		case Series::DHO4000:
 			switch(m_bandwidth)
@@ -1588,7 +1589,7 @@ vector<unsigned int> RigolOscilloscope::GetChannelBandwidthLimiters(size_t i)
 					// TODO: 250 MHZ BW limit is forced when scale is below 500 uV/div (DHO4000 user manual)
 					return {20, 250, 0};
 				default:
-					LogError("Invalid model bandwidth\n");
+					LogError("Invalid model bandwidth for DHO series scope. Got %u\n", m_bandwidth);
 			}
 			break;
 
